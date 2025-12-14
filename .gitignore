@@ -59,3 +59,4 @@ backend/**/*.pyc
 backend/.env
 assets/
 .vercel
+docs/GIT_QUICK_REFERENCE.md
