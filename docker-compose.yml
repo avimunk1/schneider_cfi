@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # PostgreSQL with pgvector extension
   postgres:
@@ -42,8 +40,8 @@ services:
       DATABASE_URL: postgresql://dev:devpassword@postgres:5432/schneider_cfi
       
       # API Keys (loaded from .env file)
-      GOOGLE_GENAI_API_KEY: ${GOOGLE_GENAI_API_KEY}
-      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      GOOGLE_GENAI_API_KEY: ${GOOGLE_GENAI_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       
       # Application settings
       ALLOWED_ORIGIN: http://localhost:5173
