@@ -29,7 +29,7 @@ fi
 
 # Start Docker services (backend + database)
 echo -e "${GREEN}Starting Docker services (backend + database)...${NC}"
-docker-compose up -d
+docker compose up -d
 
 # Wait for backend to be healthy
 echo -e "${GREEN}Waiting for backend to be ready...${NC}"
@@ -47,7 +47,7 @@ done
 echo ""
 
 if [ $attempt -eq $max_attempts ]; then
-    echo -e "${YELLOW}⚠️  Backend didn't start. Check logs with: docker-compose logs backend${NC}"
+    echo -e "${YELLOW}⚠️  Backend didn't start. Check logs with: docker compose logs backend${NC}"
     exit 1
 fi
 
@@ -64,7 +64,7 @@ echo -e "${GREEN}Backend:  http://localhost:8000${NC}"
 echo -e "${GREEN}Frontend: http://localhost:5173${NC}"
 echo ""
 echo -e "${YELLOW}Press Ctrl+C to stop the frontend (Docker services will keep running)${NC}"
-echo -e "${YELLOW}To stop all services: docker-compose down${NC}"
+echo -e "${YELLOW}To stop all services: docker compose down${NC}"
 echo ""
 
 npm run dev

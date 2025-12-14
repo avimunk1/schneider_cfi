@@ -43,7 +43,7 @@ fi
 
 # Test 4: Start Docker services
 echo -n "4. Starting Docker services... "
-docker-compose up -d > /dev/null 2>&1
+docker compose up -d > /dev/null 2>&1
 echo -e "${GREEN}✓${NC}"
 
 # Test 5: Wait for PostgreSQL
@@ -51,7 +51,7 @@ echo -n "5. Waiting for PostgreSQL... "
 max_attempts=30
 attempt=0
 while [ $attempt -lt $max_attempts ]; do
-    if docker-compose exec -T postgres pg_isready -U dev > /dev/null 2>&1; then
+    if docker compose exec -T postgres pg_isready -U dev > /dev/null 2>&1; then
         echo -e "${GREEN}✓${NC}"
         break
     fi
@@ -67,7 +67,7 @@ fi
 
 # Test 6: Check pgvector extension
 echo -n "6. Checking pgvector extension... "
-if docker-compose exec -T postgres psql -U dev -d schneider_cfi -c "SELECT * FROM pg_extension WHERE extname = 'vector';" | grep -q "vector"; then
+if docker compose exec -T postgres psql -U dev -d schneider_cfi -c "SELECT * FROM pg_extension WHERE extname = 'vector';" | grep -q "vector"; then
     echo -e "${GREEN}✓${NC}"
 else
     echo -e "${RED}✗${NC}"
@@ -89,7 +89,7 @@ done
 
 if [ $attempt -eq $max_attempts ]; then
     echo -e "${RED}✗${NC}"
-    echo -e "${RED}   Backend didn't start. Check logs: docker-compose logs backend${NC}"
+    echo -e "${RED}   Backend didn't start. Check logs: docker compose logs backend${NC}"
     exit 1
 fi
 
@@ -127,7 +127,7 @@ echo "Useful commands:"
 echo "  ./dev.sh        - Start all services"
 echo "  ./stop.sh       - Stop all services"
 echo "  ./logs.sh       - View logs"
-echo "  docker-compose logs backend  - View backend logs"
-echo "  docker-compose logs postgres - View database logs"
+echo "  docker compose logs backend  - View backend logs"
+echo "  docker compose logs postgres - View database logs"
 echo ""
 

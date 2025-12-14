@@ -13,7 +13,7 @@ echo ""
 
 # Stop Docker services
 echo -e "${GREEN}Stopping Docker services...${NC}"
-docker-compose down
+docker compose down
 
 echo ""
 echo -e "${GREEN}✓ All services stopped${NC}"
