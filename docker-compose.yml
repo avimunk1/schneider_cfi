@@ -27,6 +27,8 @@ services:
       dockerfile: Dockerfile
       target: development
     container_name: schneider_backend
+    env_file:
+      - ./backend/.env
     volumes:
       # Mount source code for hot reload
       - ./backend:/app
